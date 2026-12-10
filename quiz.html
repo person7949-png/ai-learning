@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Basic Learning - แบบทดสอบวัดความรู้ 10 ข้อ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+    </style>
+    <script>
+        // ระบบป้องกันการเข้าหน้านี้หากยังไม่ได้ทำแบบสอบถามในหน้าแรก
+        const rawData = localStorage.getItem('ai_survey_data');
+        if (!rawData) {
+            alert('กรุณาทำแบบสอบถามในหน้าแรกให้เสร็จก่อนเข้าทำแบบทดสอบค่ะ');
+            window.location.href = 'index.html';
+        } else {
+            const parsed = JSON.parse(rawData);
+            if (!parsed.completed) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="font-bold text-xl flex items-center gap-2">
+                <span>🤖</span> AI Basic Hub
+            </div>
+            <div class="flex gap-2 sm:gap-3 text-xs sm:text-sm">
+                <a href="index.html" class="bg-indigo-500 hover:bg-indigo-700 px-3 py-1 rounded-full transition">1. แบบสอบถาม</a>
+                <a href="learn.html" class="bg-indigo-500 hover:bg-indigo-700 px-3 py-1 rounded-full transition">2. ทบทวนบทเรียน</a>
+                <span class="bg-emerald-600 px-3 py-1 rounded-full font-medium">3. แบบทดสอบ (10 ข้อ)</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-slate-100">
+            <div class="text-center border-b pb-6 mb-6">
+                <span class="bg-emerald-100 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">แบบทดสอบวัดผล</span>
+                <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mt-2">ข้อสอบความรู้พื้นฐานด้าน AI (10 ข้อ)</h1>
+                <p class="text-slate-500 text-sm mt-1">เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว จากเนื้อหาที่ได้เรียนรู้ในหน้าที่ 2</p>
+            </div>
+
+            <!-- กล่องแสดงผลคะแนนเมื่อส่งคำตอบ -->
+            <div id="resultBox" class="hidden mb-8 p-6 rounded-2xl text-center border-2">
+                <h2 class="text-2xl font-bold" id="scoreText"></h2>
+                <p class="mt-2 text-sm" id="feedbackText"></p>
+                <div class="mt-4 flex justify-center gap-3">
+                    <button onclick="resetQuiz()" class="bg-slate-700 hover:bg-slate-800 text-white px-5 py-2 rounded-lg text-sm font-medium transition">ทำข้อสอบใหม่อีกครั้ง</button>
+                    <a href="learn.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg text-sm font-medium transition">กลับไปทบทวนเนื้อหา</a>
+                </div>
+            </div>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- JavaScript จะสร้างโจทย์ 10 ข้อที่นี่ -->
+            </form>
+        </div>
+    </main>
+
+    <footer class="text-center py-6 text-slate-400 text-sm">
+        © 2026 AI Basic Learning Hub | สื่อการเรียนรู้พื้นฐานปัญญาประดิษฐ์
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                q: "1. คำว่า AI ย่อมาจากคำภาษาอังกฤษในข้อใด?",
+                options: [
+                    "Automated Internet",
+                    "Artificial Intelligence",
+                    "Advanced Information",
+                    "Automatic Integration"
+                ],
+                answer: 1
+            },
+            {
+                q: "2. เทคโนโลยี 'Generative AI' มีจุดเด่นที่แตกต่างจาก AI ยุคเก่าอย่างไร?",
+                options: [
+                    "ใช้สำหรับคำนวณตัวเลขในตารางได้อย่างเดียว",
+                    "สามารถสร้างสรรค์เนื้อหาใหม่ๆ เช่น ข้อความ รูปภาพ วิดีโอ ได้ตามคำสั่ง",
+                    "ทำงานได้เฉพาะตอนที่ไม่มีอินเทอร์เน็ตเท่านั้น",
+                    "ใช้แทนระบบปฏิบัติการ Windows และ macOS"
+                ],
+                answer: 1
+            },
+            {
+                q: "3. ข้อความคำสั่งที่เราพิมพ์ป้อนเข้าไปเพื่อให้ AI ทำงานตามต้องการ เรียกว่าอะไร?",
+                options: [
+                    "Algorithm",
+                    "Database",
+                    "Prompt",
+                    "Hardware"
+                ],
+                answer: 2
+            },
+            {
+                q: "4. องค์ประกอบใดที่ช่วยให้การเขียน Prompt ได้ผลลัพธ์ที่แม่นยำและตรงใจมากที่สุด?",
+                options: [
+                    "พิมพ์คำสั่งสั้นๆ เพียง 1-2 คำ เพื่อให้ AI เดาใจเรา",
+                    "ระบุบทบาท (Role) งานที่ให้ทำ และรูปแบบผลลัพธ์ที่ชัดเจน",
+                    "พิมพ์ภาษาอังกฤษเท่านั้น ห้ามใช้ภาษาไทยเด็ดขาด",
+                    "ใช้ตัวพิมพ์ใหญ่ทั้งหมดในประโยค"
+                ],
+                answer: 1
+            },
+            {
+                q: "5. อาการ 'Hallucination' (อาการหลอน) ของ AI หมายถึงข้อใด?",
+                options: [
+                    "AI สร้างข้อมูลหรือคำตอบที่ดูน่าเชื่อถือ แต่ความจริงแล้วผิดพลาดหรือแต่งเรื่องขึ้นมาเอง",
+                    "หน้าจอคอมพิวเตอร์ดับเมื่อเปิดใช้งาน AI",
+                    "AI ปฏิเสธการตอบคำถามทุกชนิด",
+                    "AI ทำงานช้าลงเนื่องจากอินเทอร์เน็ตหลุด"
+                ],
+                answer: 0
+            },
+            {
+                q: "6. ข้อใดคือแนวทางปฏิบัติที่ปลอดภัยที่สุดในการใช้งาน AI สาธารณะ?",
+                options: [
+                    "ป้อนรหัสผ่านธนาคารเพื่อให้ AI ช่วยจำ",
+                    "อัปโหลดรูปบัตรประชาชนเพื่อให้ AI ช่วยกรอกเอกสาร",
+                    "หลีกเลี่ยงการป้อนข้อมูลส่วนตัวและข้อมูลความลับขององค์กร",
+                    "เชื่อถือคำตอบของ AI 100% โดยไม่ต้องตรวจสอบ"
+                ],
+                answer: 2
+            },
+            {
+                q: "7. เครื่องมือ AI ในข้อใดที่โดดเด่นด้านการสนทนา สรุปบทความ และเชื่อมต่อกับบริการของ Google?",
+                options: [
+                    "CapCut AI",
+                    "Google Gemini",
+                    "Suno AI",
+                    "Midjourney"
+                ],
+                answer: 1
+            },
+            {
+                q: "8. หากต้องการใช้ AI ช่วยออกแบบกราฟิก ลบพื้นหลังรูปภาพ และทำสไลด์นำเสนอ ควรเลือกใช้เครื่องมือใด?",
+                options: [
+                    "Canva Magic Studio",
+                    "ElevenLabs",
+                    "Google Translate",
+                    "Notepad"
+                ],
+                answer: 0
+            },
+            {
+                q: "9. เครื่องมือใดเหมาะสำหรับการตัดต่อวิดีโอและสร้างคำบรรยายอัตโนมัติ (Auto Caption) ด้วย AI?",
+                options: [
+                    "ChatGPT",
+                    "CapCut AI",
+                    "Microsoft Excel",
+                    "Suno AI"
+                ],
+                answer: 1
+            },
+            {
+                q: "10. เมื่อ AI ให้คำตอบครั้งแรกมายังไม่ตรงกับความต้องการ ขั้นตอนต่อไปที่ควรทำคือข้อใด?",
+                options: [
+                    "ลบแอปพลิเคชันทิ้งทันทีเพราะใช้งานไม่ได้",
+                    "ปิดเครื่องคอมพิวเตอร์แล้วเปิดใหม่",
+                    "พิมพ์ข้อความสั่งปรับแต่งเพิ่มเติม (เช่น ขอสั้นลง หรือขอตัวอย่างเพิ่ม) ในแชทเดิม",
+                    "สมัครบัญชีผู้ใช้ใหม่ทุกครั้งที่ต้องการถามคำถามใหม่"
+                ],
+                answer: 2
+            }
+        ];
+
+        const quizForm = document.getElementById('quizForm');
+
+        function renderQuiz() {
+            quizForm.innerHTML = '';
+            questions.forEach((item, qIndex) => {
+                let optionsHTML = '';
+                item.options.forEach((opt, oIndex) => {
+                    optionsHTML += `
+                        <label id="label_${qIndex}_${oIndex}" class="flex items-center p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="q${qIndex}" value="${oIndex}" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm text-slate-700">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                quizForm.innerHTML += `
+                    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200" id="card_${qIndex}">
+                        <p class="font-semibold text-slate-800 mb-3">${item.q}</p>
+                        <div class="space-y-2">
+                            ${optionsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+
+            quizForm.innerHTML += `
+                <div class="pt-4">
+                    <button type="submit" id="submitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 px-6 rounded-xl shadow-md transition text-lg">
+                        ส่งคำตอบและตรวจคะแนน ✅
+                    </button>
+                </div>
+            `;
+        }
+
+        renderQuiz();
+
+        quizForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let score = 0;
+
+            questions.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+                const userAns = parseInt(selected.value);
+                const correctAns = item.answer;
+
+                // ปิดการแก้ไขตัวเลือก
+                const radios = document.querySelectorAll(`input[name="q${qIndex}"]`);
+                radios.forEach(r => r.disabled = true);
+
+                // ไฮไลต์เฉลย
+                const correctLabel = document.getElementById(`label_${qIndex}_${correctAns}`);
+                correctLabel.classList.remove('bg-white', 'border-slate-200');
+                correctLabel.classList.add('bg-emerald-100', 'border-emerald-500', 'font-medium');
+
+                if (userAns === correctAns) {
+                    score++;
+                } else {
+                    const wrongLabel = document.getElementById(`label_${qIndex}_${userAns}`);
+                    wrongLabel.classList.remove('bg-white', 'border-slate-200');
+                    wrongLabel.classList.add('bg-rose-100', 'border-rose-500');
+                }
+            });
+
+            // แสดงผลคะแนน
+            const resultBox = document.getElementById('resultBox');
+            const scoreText = document.getElementById('scoreText');
+            const feedbackText = document.getElementById('feedbackText');
+
+            resultBox.classList.remove('hidden');
+            scoreText.textContent = `คุณได้คะแนน ${score} / 10 คะแนน`;
+
+            if (score >= 8) {
+                resultBox.className = 'mb-8 p-6 rounded-2xl text-center border-2 bg-emerald-50 border-emerald-400 text-emerald-900';
+                feedbackText.textContent = 'ยอดเยี่ยมมาก! คุณมีความเข้าใจพื้นฐานเกี่ยวกับ AI เป็นอย่างดี พร้อมนำไปประยุกต์ใช้งานจริงได้ทันที';
+            } else if (score >= 5) {
+                resultBox.className = 'mb-8 p-6 rounded-2xl text-center border-2 bg-amber-50 border-amber-400 text-amber-900';
+                feedbackText.textContent = 'ทำได้ดี! คุณเข้าใจหลักการสำคัญแล้ว แนะนำให้ทบทวนเนื้อหาในจุดที่พลาดเพิ่มเติมอีกเล็กน้อย';
+            } else {
+                resultBox.className = 'mb-8 p-6 rounded-2xl text-center border-2 bg-rose-50 border-rose-400 text-rose-900';
+                feedbackText.textContent = 'ไม่ต้องกังวล! ลองกลับไปทบทวนเนื้อหาในหน้าที่ 2 อีกครั้ง แล้วกลับมาทำแบบทดสอบใหม่ได้เลย';
+            }
+
+            document.getElementById('submitBtn').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function resetQuiz() {
+            document.getElementById('resultBox').classList.add('hidden');
+            renderQuiz();
+        }
+    </script>
+</body>
+</html>

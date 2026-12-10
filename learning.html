@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Basic Learning - แบบสอบถามเริ่มต้น</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar (แสดงสถานะการล็อกหน้า 2 และ 3) -->
+    <nav class="bg-indigo-600 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="font-bold text-xl flex items-center gap-2">
+                <span>🤖</span> AI Basic Hub
+            </div>
+            <div class="flex gap-3 text-sm">
+                <span class="bg-indigo-800 px-3 py-1 rounded-full font-medium">1. แบบสอบถาม</span>
+                <span class="bg-indigo-500/50 text-indigo-200 px-3 py-1 rounded-full cursor-not-allowed" title="กรุณาทำแบบสอบถามให้เสร็จก่อน">🔒 2. เนื้อหาเรียนรู้</span>
+                <span class="bg-indigo-500/50 text-indigo-200 px-3 py-1 rounded-full cursor-not-allowed" title="กรุณาเรียนรู้เนื้อหาก่อน">🔒 3. แบบทดสอบ</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-slate-100">
+            <div class="text-center mb-8">
+                <span class="bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">เริ่มต้นการเรียนรู้</span>
+                <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mt-3">สำรวจความสนใจด้าน AI ของคุณ</h1>
+                <p class="text-slate-500 mt-2">ตอบคำถามสั้นๆ 5 ข้อ เพื่อระบบจะจัดเตรียมเนื้อหา เครื่องมือ และวิดีโอที่เหมาะสมกับคุณที่สุด</p>
+            </div>
+
+            <form id="surveyForm" class="space-y-6">
+                <!-- ข้อ 1 -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <label class="block font-semibold text-slate-800 mb-3">1. คุณสนใจเรียนรู้ AI ในด้านใดมากที่สุด?</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="interest" value="text" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">✍️ การเขียน / สรุปข้อมูล / แชทบอท (เช่น ChatGPT, Gemini)</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="interest" value="image" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🎨 การสร้างรูปภาพ / งานกราฟิก (เช่น Midjourney, Canva AI)</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="interest" value="video" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🎬 การสร้างวิดีโอ / เสียงพูด (เช่น Sora, CapCut AI)</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="interest" value="all" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🌐 ภาพรวมทั้งหมด (อยากรู้จัก AI ทุกประเภท)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 2 -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <label class="block font-semibold text-slate-800 mb-3">2. อุปกรณ์หลักที่คุณใช้ในการเรียนรู้และใช้งาน AI คืออะไร?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="device" value="mobile" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">📱 มือถือ / แท็บเล็ต</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="device" value="pc" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">💻 คอมพิวเตอร์ / โน้ตบุ๊ก</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="device" value="both" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🔄 ใช้ทั้งสองอย่าง</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 3 -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <label class="block font-semibold text-slate-800 mb-3">3. ระดับความรู้พื้นฐานเกี่ยวกับ AI ของคุณในตอนนี้?</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="level" value="beginner" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🌱 มือใหม่มาก (ยังไม่เคยใช้เลย อยากเริ่มจากศูนย์)</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="level" value="intermediate" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🌿 เคยลองเล่นบ้างแล้ว (แต่อยากใช้ให้เก่งและเป็นระบบมากขึ้น)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 4 -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <label class="block font-semibold text-slate-800 mb-3">4. เป้าหมายหลักที่คุณต้องการนำ AI ไปประยุกต์ใช้?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="goal" value="study" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">📚 การเรียน / ค้นคว้า</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="goal" value="work" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">💼 การทำงาน / ธุรกิจ</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="goal" value="daily" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🏠 ชีวิตประจำวัน / งานอดิเรก</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 5 -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <label class="block font-semibold text-slate-800 mb-3">5. คุณสนใจเครื่องมือ AI แบบใดเป็นพิเศษ?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="budget" value="free" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">🆓 เน้นใช้งานฟรี (Free Tier)</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                            <input type="radio" name="budget" value="pro" required class="w-4 h-4 text-indigo-600">
+                            <span class="ml-3 text-sm">⭐ พร้อมจ่ายเงินเพื่อความสามารถสูงสุด (Pro)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2 text-lg">
+                        <span>ส่งคำตอบและเข้าสู่บทเรียน</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="text-center py-6 text-slate-400 text-sm">
+        © 2026 AI Basic Learning Hub | สื่อการเรียนรู้พื้นฐานปัญญาประดิษฐ์
+    </footer>
+
+    <script>
+        // บันทึกข้อมูลแบบสอบถามลง localStorage และปลดล็อกหน้า 2
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const surveyResult = {
+                interest: formData.get('interest'),
+                device: formData.get('device'),
+                level: formData.get('level'),
+                goal: formData.get('goal'),
+                budget: formData.get('budget'),
+                completed: true
+            };
+
+            localStorage.setItem('ai_survey_data', JSON.stringify(surveyResult));
+            window.location.href = 'learn.html';
+        });
+    </script>
+</body>
+</html>

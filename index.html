@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Basic Learning - บทเรียนและเครื่องมือแนะนำ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+    </style>
+    <script>
+        // ระบบป้องกันการเข้าหน้านี้โดยตรงหากยังไม่ได้ทำแบบสอบถาม
+        const rawData = localStorage.getItem('ai_survey_data');
+        if (!rawData) {
+            alert('กรุณาทำแบบสอบถามในหน้าแรกให้เสร็จก่อนเข้าสู่บทเรียนค่ะ');
+            window.location.href = 'index.html';
+        } else {
+            const parsed = JSON.parse(rawData);
+            if (!parsed.completed) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-2">
+            <div class="font-bold text-xl flex items-center gap-2">
+                <span>🤖</span> AI Basic Hub
+            </div>
+            <div class="flex gap-2 sm:gap-3 text-xs sm:text-sm">
+                <a href="index.html" class="bg-indigo-500 hover:bg-indigo-700 px-3 py-1 rounded-full transition">1. แบบสอบถาม (แก้ไข)</a>
+                <span class="bg-indigo-800 px-3 py-1 rounded-full font-medium">2. เนื้อหาเรียนรู้</span>
+                <a href="quiz.html" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1 rounded-full font-medium transition">3. ทำแบบทดสอบ ➡️</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
+        
+        <!-- ส่วนที่ 1: สรุปผลการวิเคราะห์จากแบบสอบถาม -->
+        <section class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-6 md:p-8 text-white shadow-lg">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-white/20 text-xs px-3 py-1 rounded-full font-medium">แผนการเรียนรู้เฉพาะคุณ</span>
+                    <h1 class="text-2xl md:text-3xl font-bold mt-2">สรุปแนวทางการเรียนรู้ AI ของคุณ</h1>
+                    <p id="personalSummary" class="text-indigo-100 mt-2 text-sm md:text-base leading-relaxed"></p>
+                </div>
+                <div id="deviceBadge" class="bg-white text-indigo-700 px-4 py-3 rounded-xl font-semibold text-sm shadow shrink-0">
+                    <!-- แสดงอุปกรณ์ที่เลือก -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 2: ความรู้พื้นฐานเกี่ยวกับ AI (เนื้อหาสำคัญสำหรับทำข้อสอบ) -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2 border-b pb-4">
+                <span>📚</span> บทที่ 1: ปูพื้นฐานความรู้เกี่ยวกับปัญญาประดิษฐ์ (AI)
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100">
+                    <h3 class="font-bold text-indigo-700 text-lg mb-2">1. AI คืออะไร?</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <strong>AI (Artificial Intelligence)</strong> หรือปัญญาประดิษฐ์ คือระบบคอมพิวเตอร์ที่ถูกพัฒนาให้สามารถคิด วิเคราะห์ เรียนรู้ และตัดสินใจได้คล้ายมนุษย์ โดยอาศัยการเรียนรู้จากข้อมูลจำนวนมหาศาล (Machine Learning & Deep Learning)
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100">
+                    <h3 class="font-bold text-indigo-700 text-lg mb-2">2. Generative AI คืออะไร?</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <strong>Generative AI</strong> คือ AI ยุคใหม่ที่สามารถ "สร้างสรรค์สิ่งใหม่" ขึ้นมาได้ตามคำสั่ง เช่น การเขียนบทความ แต่งเพลง สร้างรูปภาพ วิดีโอ หรือเขียนโค้ดโปรแกรม ซึ่งแตกต่างจาก AI รุ่นเก่าที่เน้นเพียงการวิเคราะห์หรือจัดกลุ่มข้อมูล
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100">
+                    <h3 class="font-bold text-indigo-700 text-lg mb-2">3. Prompt (พรอมต์) คือหัวใจสำคัญ</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <strong>Prompt</strong> คือข้อความคำสั่งที่เราป้อนให้ AI ทำงาน ยิ่งเราเขียนคำสั่งได้ชัดเจน ระบุบทบาท บริบท และรูปแบบผลลัพธ์ที่ต้องการมากเท่าไร (เรียกว่า <em>Prompt Engineering</em>) AI ก็จะยิ่งให้คำตอบที่แม่นยำมากขึ้นเท่านั้น
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100">
+                    <h3 class="font-bold text-indigo-700 text-lg mb-2">4. ข้อควรระวังในการใช้ AI</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        AI อาจเกิดอาการ <strong>Hallucination (อาการหลอน)</strong> คือการสร้างข้อมูลที่ดูน่าเชื่อถือแต่ไม่เป็นความจริง ผู้ใช้งานจึงต้องตรวจสอบความถูกต้องเสมอ และ <strong>ห้ามป้อนข้อมูลความลับส่วนตัว</strong> (เช่น รหัสผ่าน เลขบัตรประชาชน) ลงใน AI สาธารณะ
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: แนะนำช่องทางใช้งาน แอป/เว็บ AI ตามความสนใจ -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2 border-b pb-4">
+                <span>🚀</span> บทที่ 2: เครื่องมือและช่องทางใช้งาน AI ที่แนะนำสำหรับคุณ
+            </h2>
+            <p class="text-slate-500 text-sm mt-2">คัดเลือกมาให้เหมาะกับความสนใจและอุปกรณ์ที่คุณเลือกไว้ในแบบสอบถาม</p>
+            
+            <div id="toolsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                <!-- JavaScript จะนำข้อมูลเครื่องมือมาแสดงตรงนี้ -->
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 4: ขั้นตอนวิธีเริ่มต้นใช้งาน AI แบบจับมือทำ -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2 border-b pb-4">
+                <span>🛠️</span> บทที่ 3: ขั้นตอนวิธีการเริ่มต้นใช้งาน AI (Step-by-Step)
+            </h2>
+            
+            <div id="stepsContainer" class="mt-6 space-y-4">
+                <!-- JavaScript จะแสดงขั้นตอนที่ปรับตามอุปกรณ์ -->
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 5: วิดีโอสอนใช้งานจาก YouTube -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2 border-b pb-4">
+                <span>📺</span> บทที่ 4: วิดีโอแนะนำการเรียนรู้เพิ่มเติมจาก YouTube
+            </h2>
+            <p class="text-slate-500 text-sm mt-2">รับชมวิดีโออธิบายภาพรวมและเทคนิคการใช้งานเบื้องต้น</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="aspect-video bg-slate-900">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/2ePf9rue1Ao" title="What is Artificial Intelligence?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-4 bg-slate-50">
+                        <h4 class="font-bold text-slate-800">เข้าใจพื้นฐาน AI ทำงานอย่างไร?</h4>
+                        <p class="text-xs text-slate-500 mt-1">อธิบายหลักการทำงานของปัญญาประดิษฐ์และ Machine Learning อย่างเข้าใจง่าย</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="aspect-video bg-slate-900">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/jC4v5AS4RIM" title="Prompt Engineering Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-4 bg-slate-50">
+                        <h4 class="font-bold text-slate-800">เทคนิคการเขียนคำสั่ง (Prompt) ให้ได้ผลลัพธ์ระดับโปร</h4>
+                        <p class="text-xs text-slate-500 mt-1">เรียนรู้โครงสร้างการสั่งงาน AI เพื่อนำไปประยุกต์ใช้ในการเรียนและการทำงาน</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ปุ่มไปหน้าแบบทดสอบ -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+            <h3 class="text-xl font-bold text-emerald-900">พร้อมทดสอบความรู้หรือยัง?</h3>
+            <p class="text-emerald-700 text-sm mt-1 mb-4">ทำแบบทดสอบ 10 ข้อ เพื่อวัดความเข้าใจจากบทเรียนทั้งหมด</p>
+            <button onclick="goToQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-8 rounded-xl shadow-md transition text-lg inline-flex items-center gap-2">
+                <span>เข้าสู่หน้าทำข้อสอบ (10 ข้อ)</span>
+                <span>📝</span>
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-6 text-slate-400 text-sm">
+        © 2026 AI Basic Learning Hub | สื่อการเรียนรู้พื้นฐานปัญญาประดิษฐ์
+    </footer>
+
+    <script>
+        const surveyData = JSON.parse(localStorage.getItem('ai_survey_data'));
+
+        // แปลค่าตัวแปรเป็นข้อความภาษาไทย
+        const interestMap = {
+            'text': 'ด้านการเขียน สรุปข้อมูล และแชทบอท (Text & Chat AI)',
+            'image': 'ด้านการสร้างรูปภาพและงานกราฟิก (Image Generation AI)',
+            'video': 'ด้านการตัดต่อวิดีโอและสร้างเสียง (Video & Audio AI)',
+            'all': 'ภาพรวมทั้งหมดทุกด้านของ AI'
+        };
+
+        const deviceMap = {
+            'mobile': '📱 ใช้งานผ่านมือถือ / แท็บเล็ต',
+            'pc': '💻 ใช้งานผ่านคอมพิวเตอร์ / โน้ตบุ๊ก',
+            'both': '🔄 ใช้งานทั้งมือถือและคอมพิวเตอร์'
+        };
+
+        const goalMap = {
+            'study': 'การเรียนและการค้นคว้าหาความรู้',
+            'work': 'การทำงานและเพิ่มประสิทธิภาพธุรกิจ',
+            'daily': 'ชีวิตประจำวันและความคิดสร้างสรรค์'
+        };
+
+        // แสดงผลสรุปด้านบน
+        document.getElementById('personalSummary').innerHTML = `
+            คุณสนใจเรียนรู้ <strong>${interestMap[surveyData.interest]}</strong> 
+            โดยมีเป้าหมายเพื่อนำไปใช้ใน <strong>${goalMap[surveyData.goal]}</strong> 
+            เราได้จัดเตรียมเนื้อหาพื้นฐาน เครื่องมือที่ใช้งาน${surveyData.budget === 'free' ? 'ฟรี' : 'ประสิทธิภาพสูง'} 
+            และขั้นตอนการใช้งานที่เหมาะกับอุปกรณ์ของคุณไว้เรียบร้อยแล้ว
+        `;
+        document.getElementById('deviceBadge').textContent = deviceMap[surveyData.device];
+
+        // ข้อมูลเครื่องมือ AI ทั้งหมด
+        const allTools = [
+            {
+                category: 'text',
+                name: 'Google Gemini',
+                desc: 'ผู้ช่วยอัจฉริยะจาก Google ตอบคำถาม สรุปข้อมูล ค้นหาข้อมูลปัจจุบัน และเชื่อมต่อกับ Google Workspace ได้ดีเยี่ยม',
+                platform: 'เว็บเบราว์เซอร์ (gemini.google.com) และแอปมือถือ iOS / Android',
+                price: 'มีเวอร์ชันฟรีให้ใช้งาน / มีแพ็กเกจ Pro',
+                link: 'https://gemini.google.com'
+            },
+            {
+                category: 'text',
+                name: 'ChatGPT (OpenAI)',
+                desc: 'แชทบอท AI ยอดนิยม เก่งด้านการเขียนบทความ คิดไอเดีย แปลภาษา และช่วยเขียนโค้ดโปรแกรม',
+                platform: 'เว็บเบราว์เซอร์ (chatgpt.com) และแอปมือถือ iOS / Android',
+                price: 'มีเวอร์ชันฟรีให้ใช้งาน / มีแพ็กเกจ Plus',
+                link: 'https://chatgpt.com'
+            },
+            {
+                category: 'image',
+                name: 'Canva Magic Studio',
+                desc: 'เครื่องมือออกแบบกราฟิกที่มี AI ในตัว ช่วยสร้างภาพจากข้อความ ลบพื้นหลัง และออกแบบงานนำเสนอได้ง่ายๆ',
+                platform: 'เว็บเบราว์เซอร์ (canva.com) และแอปมือถือ',
+                price: 'ใช้งานฟรีได้หลายฟีเจอร์ / มี Canva Pro',
+                link: 'https://www.canva.com'
+            },
+            {
+                category: 'image',
+                name: 'Microsoft Designer / Image Creator',
+                desc: 'สร้างภาพกราฟิกและภาพประกอบสวยๆ จากคำสั่งภาษาไทยหรืออังกฤษได้ฟรีด้วยเทคโนโลยี DALL-E',
+                platform: 'เว็บเบราว์เซอร์ (designer.microsoft.com) และแอปมือถือ',
+                price: 'ใช้งานฟรี (ใช้บัญชี Microsoft)',
+                link: 'https://designer.microsoft.com'
+            },
+            {
+                category: 'video',
+                name: 'CapCut AI',
+                desc: 'แอปตัดต่อวิดีโอยอดฮิตที่มาพร้อม AI ช่วยสร้างคำบรรยายอัตโนมัติ (Auto Caption) แปลงข้อความเป็นเสียง และสร้างวิดีโอสั้น',
+                platform: 'แอปมือถือ iOS / Android และโปรแกรมบนคอมพิวเตอร์',
+                price: 'ใช้งานฟรี / มีฟีเจอร์เสริมแบบ Pro',
+                link: 'https://www.capcut.com'
+            },
+            {
+                category: 'video',
+                name: 'ElevenLabs / Suno AI',
+                desc: 'Suno AI สำหรับแต่งเพลงพร้อมเสียงร้องจากข้อความ และ ElevenLabs สำหรับสร้างเสียงพากย์ที่เป็นธรรมชาติ',
+                platform: 'เว็บเบราว์เซอร์บนคอมพิวเตอร์และมือถือ',
+                price: 'มีเครดิตให้ทดลองใช้ฟรีทุกวัน',
+                link: 'https://suno.com'
+            }
+        ];
+
+        // กรองเครื่องมือตามความสนใจ
+        let selectedTools = allTools.filter(t => surveyData.interest === 'all' || t.category === surveyData.interest);
+        if (selectedTools.length < 3) {
+            // เพิ่มเครื่องมือพื้นฐานให้ครบอย่างน้อย 3 การ์ด
+            const extras = allTools.filter(t => !selectedTools.includes(t)).slice(0, 3 - selectedTools.length);
+            selectedTools = [...selectedTools, ...extras];
+        }
+
+        const toolsContainer = document.getElementById('toolsContainer');
+        selectedTools.forEach(tool => {
+            toolsContainer.innerHTML += `
+                <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:shadow-md transition bg-slate-50/50">
+                    <div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-indigo-100 text-indigo-700 uppercase">${tool.category} AI</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-3">${tool.name}</h3>
+                        <p class="text-slate-600 text-sm mt-2">${tool.desc}</p>
+                        <div class="mt-4 space-y-1 text-xs text-slate-500">
+                            <p><strong>ช่องทาง:</strong> ${tool.platform}</p>
+                            <p><strong>รูปแบบบริการ:</strong> ${tool.price}</p>
+                        </div>
+                    </div>
+                    <a href="${tool.link}" target="_blank" class="mt-5 block text-center bg-white border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white font-medium py-2 px-4 rounded-lg text-sm transition">
+                        เปิดใช้งานเว็บไซต์ ↗
+                    </a>
+                </div>
+            `;
+        });
+
+        // แสดงขั้นตอนวิธีทำตามอุปกรณ์ที่เลือก
+        const stepsContainer = document.getElementById('stepsContainer');
+        const deviceStepText = surveyData.device === 'mobile' 
+            ? 'เปิด App Store (iOS) หรือ Google Play Store (Android) ค้นหาชื่อแอป เช่น "Google Gemini" หรือ "ChatGPT" แล้วกดติดตั้ง'
+            : 'เปิดเว็บเบราว์เซอร์ (เช่น Google Chrome, Edge, Safari) แล้วพิมพ์ชื่อเว็บไซต์ เช่น gemini.google.com หรือ chatgpt.com';
+
+        const steps = [
+            { step: 'ขั้นที่ 1: เข้าสู่ระบบและสมัครสมาชิก', detail: `${deviceStepText} จากนั้นกดเข้าสู่ระบบด้วยบัญชี Google (Gmail) หรืออีเมลของคุณ` },
+            { step: 'ขั้นที่ 2: พิมพ์คำสั่ง (Prompt) ที่ชัดเจน', detail: 'พิมพ์สิ่งที่ต้องการในช่องข้อความ โดยระบุ 3 ส่วนหลัก คือ [บทบาทของ AI] + [งานที่ให้ทำ] + [รูปแบบที่ต้องการ] เช่น "ช่วยสรุปเนื้อหาเรื่องพลังงานแสงอาทิตย์ เป็นข้อๆ 5 ข้อ สำหรับนักเรียนชั้นมัธยม"' },
+            { step: 'ขั้นที่ 3: ปรับแต่งและถามต่อยอด', detail: 'หากคำตอบยังไม่ตรงใจ สามารถพิมพ์สั่งเพิ่มเติมได้ทันที เช่น "ขอสั้นลงกว่านี้" หรือ "ช่วยยกตัวอย่างประกอบให้เข้าใจง่ายขึ้น"' },
+            { step: 'ขั้นที่ 4: ตรวจสอบความถูกต้องก่อนนำไปใช้', detail: 'อ่านทวนข้อมูลสำคัญ ตัวเลข หรือแหล่งอ้างอิงทุกครั้ง เพื่อป้องกันข้อมูลคลาดเคลื่อน (Hallucination) ก่อนนำไปส่งงานหรือเผยแพร่' }
+        ];
+
+        steps.forEach((s, idx) => {
+            stepsContainer.innerHTML += `
+                <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">${s.step}</h4>
+                        <p class="text-slate-600 text-sm mt-1">${s.detail}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // บันทึกสถานะว่าอ่านหน้า 2 แล้ว เพื่อปลดล็อกหน้า 3
+        localStorage.setItem('ai_lesson_read', 'true');
+
+        function goToQuiz() {
+            window.location.href = 'quiz.html';
+        }
+    </script>
+</body>
+</html>
